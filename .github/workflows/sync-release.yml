@@ -39,20 +39,24 @@ jobs:
           VER="${TAG#v}"
           echo "Syncing Homebrew formula to $TAG ($VER)"
           TMP=$(mktemp -d)
-          gh release download "$TAG" -R plyfs/plyfs -D "$TMP" -p "SHA256SUMS.txt" || {
-            echo "SHA256SUMS.txt not yet published for $TAG; skipping."
-            exit 0
-          }
-          python3 - "$VER" "$TMP/SHA256SUMS.txt" << 'PYEOF'
+          gh release download "$TAG" -R plyfs/plyfs -D "$TMP" -p "*.tar.gz.sha256" -p "SHA256SUMS.txt" || true
+          python3 - "$VER" "$TMP" << 'PYEOF'
           import re, sys
           from pathlib import Path
 
-          ver, sums_path = sys.argv[1], Path(sys.argv[2])
+          ver, tmp_dir = sys.argv[1], Path(sys.argv[2])
           sums = {}
-          for line in sums_path.read_text(encoding="utf-8").splitlines():
-              parts = line.strip().split()
-              if len(parts) >= 2:
-                  sums[parts[1].lstrip("*")] = parts[0].lower()
+          sums_file = tmp_dir / "SHA256SUMS.txt"
+          if sums_file.exists():
+              for line in sums_file.read_text(encoding="utf-8").splitlines():
+                  parts = line.strip().split()
+                  if len(parts) >= 2:
+                      sums[parts[1].lstrip("*")] = parts[0].lower()
+          for sf in tmp_dir.glob("*.tar.gz.sha256"):
+              asset_name = sf.name[:-7]
+              raw = sf.read_text(encoding="utf-8").strip().split()
+              if raw:
+                  sums[asset_name] = raw[0].lower()
 
           mac_tar = f"plyfs-macos-mit-{ver}-universal.tar.gz"
           x64_tar = f"plyfs-linux-mit-{ver}-x86_64-static.tar.gz"
