@@ -4,9 +4,9 @@
 class Plyfs < Formula
   desc "Cross-platform VFS mounter and CowGit CoW Git sandboxes"
   homepage "https://plyfs.github.io/"
-  url "https://github.com/plyfs/plyfs/releases/download/v0.5.8/plyfs-macos-mit-0.5.8-universal.tar.gz"
-  version "0.5.8"
-  sha256 "ab56be6fee82e5aa1bb46baaffe48509cc882f86267c7a192e7827dc80508f64"
+  url "https://github.com/plyfs/plyfs/releases/download/v0.6.0/plyfs-macos-mit-0.6.0-universal.tar.gz"
+  version "0.6.0"
+  sha256 "e531638b95db79ffae46c02bc5f7ce9e4bf26907e84566d91d16ac092a67a9eb"
   license "MIT"
 
   livecheck do
@@ -16,13 +16,13 @@ class Plyfs < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/plyfs/plyfs/releases/download/v0.5.8/plyfs-linux-mit-0.5.8-x86_64-static.tar.gz"
-      sha256 "3655f5170f0848056a4f85ef9acd4fabb742201a864d11eea7371a7f64a16126"
+      url "https://github.com/plyfs/plyfs/releases/download/v0.6.0/plyfs-linux-mit-0.6.0-x86_64-static.tar.gz"
+      sha256 "56c8e256100ce7e1f5ca4f9854224540f3db12e4c81ec2291b696ee833ed139f"
     end
 
     on_arm do
-      url "https://github.com/plyfs/plyfs/releases/download/v0.5.8/plyfs-linux-mit-0.5.8-aarch64-static.tar.gz"
-      sha256 "055d73c039846d04f658630716c291c5316f2357ce1befb0ec088dd6c9ac4a63"
+      url "https://github.com/plyfs/plyfs/releases/download/v0.6.0/plyfs-linux-mit-0.6.0-aarch64-static.tar.gz"
+      sha256 "c47754e2870434dcec3ed6096572b239dc9b18d4a21a1cbe407f3d1540eac59e"
     end
   end
 
@@ -43,7 +43,7 @@ class Plyfs < Formula
   end
 
   test do
-    assert_match "plyfs 0.5.8", shell_output("#{bin}/plyfs --version")
+    assert_match "plyfs 0.6.0", shell_output("#{bin}/plyfs --version")
     assert_match "cowgit", shell_output("#{bin}/cowgit --version")
     assert_match "cowgit", shell_output("#{bin}/git-cow --version")
 
