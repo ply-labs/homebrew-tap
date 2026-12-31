@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v0.5.7); leave empty for latest"
+        description: "Release tag (e.g. v0.7.2); leave empty for latest"
         required: false
         default: ""
   schedule:
