@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           TAG="$INPUT_TAG"
           if [ -z "$TAG" ]; then
-            TAG=$(gh release view -R plyfs/plyfs --json tagName --jq '.tagName // empty' 2>/dev/null || true)
+            TAG=$(gh release view -R ply-labs/plyfs --json tagName --jq '.tagName // empty' 2>/dev/null || true)
           fi
           if [ -z "$TAG" ]; then
             echo "No release found; exiting cleanly."
@@ -39,7 +39,7 @@ jobs:
           VER="${TAG#v}"
           echo "Syncing Homebrew formula to $TAG ($VER)"
           TMP=$(mktemp -d)
-          gh release download "$TAG" -R plyfs/plyfs -D "$TMP" -p "*.tar.gz.sha256" -p "SHA256SUMS.txt" || true
+          gh release download "$TAG" -R ply-labs/plyfs -D "$TMP" -p "*.tar.gz.sha256" -p "SHA256SUMS.txt" || true
           python3 - "$VER" "$TMP" << 'PYEOF'
           import re, sys
           from pathlib import Path
@@ -69,17 +69,17 @@ jobs:
           p = Path("Formula/plyfs.rb")
           text = p.read_text(encoding="utf-8")
           text = re.sub(
-              r'(url "https://github\.com/plyfs/plyfs/releases/download/v)[^/]+(/plyfs-macos-mit-)[^-]+(-universal\.tar\.gz"\n\s+version ")[^"]+("\n\s+sha256 ")[0-9a-f]+(")',
+              r'(url "https://github\.com/ply-labs/plyfs/releases/download/v)[^/]+(/plyfs-macos-mit-)[^-]+(-universal\.tar\.gz"\n\s+version ")[^"]+("\n\s+sha256 ")[0-9a-f]+(")',
               rf'\g<1>{ver}\g<2>{ver}\g<3>{ver}\g<4>{sums[mac_tar]}\g<5>',
               text,
           )
           text = re.sub(
-              r'(url "https://github\.com/plyfs/plyfs/releases/download/v)[^/]+(/plyfs-linux-mit-)[^-]+(-x86_64-static\.tar\.gz"\n\s+sha256 ")[0-9a-f]+(")',
+              r'(url "https://github\.com/ply-labs/plyfs/releases/download/v)[^/]+(/plyfs-linux-mit-)[^-]+(-x86_64-static\.tar\.gz"\n\s+sha256 ")[0-9a-f]+(")',
               rf'\g<1>{ver}\g<2>{ver}\g<3>{sums[x64_tar]}\g<4>',
               text,
           )
           text = re.sub(
-              r'(url "https://github\.com/plyfs/plyfs/releases/download/v)[^/]+(/plyfs-linux-mit-)[^-]+(-aarch64-static\.tar\.gz"\n\s+sha256 ")[0-9a-f]+(")',
+              r'(url "https://github\.com/ply-labs/plyfs/releases/download/v)[^/]+(/plyfs-linux-mit-)[^-]+(-aarch64-static\.tar\.gz"\n\s+sha256 ")[0-9a-f]+(")',
               rf'\g<1>{ver}\g<2>{ver}\g<3>{sums[arm_tar]}\g<4>',
               text,
           )

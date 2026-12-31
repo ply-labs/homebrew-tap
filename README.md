@@ -1,6 +1,6 @@
 # PlyFS Homebrew Tap
 
-Official Homebrew tap for [**PlyFS**](https://github.com/plyfs/plyfs) and **CowGit** (`cowgit` / `git-cow`, pure MIT).
+Official Homebrew tap for [**PlyFS**](https://github.com/ply-labs/plyfs) and **CowGit** (`cowgit` / `git-cow`, pure MIT).
 
 - **macOS (`13.0+` Universal `arm64` + `x86_64`)**: `plyfs` / `plyfs-inspect` (28+ zero-extract formats) + `cowgit` / `git-cow` (native APFS `clonefile(2)` CoW Git sandboxes & worktrees + 11-tool MCP server)
 - **Linux (`x86_64` / `aarch64` static via Linuxbrew)**: FUSE3 mounter (`plyfs`, `plyfs-fuse-ro`, `plyfs-fuse-overlay`, `plyfs-daemon`, `plyfs-ctl`), `plyfs-inspect`, and `cowgit` / `git-cow`
@@ -8,9 +8,9 @@ Official Homebrew tap for [**PlyFS**](https://github.com/plyfs/plyfs) and **CowG
 ## Install
 
 ```bash
-brew install plyfs/tap/plyfs
+brew install ply-labs/tap/plyfs
 # or install directly via the CowGit alias:
-brew install plyfs/tap/cowgit
+brew install ply-labs/tap/cowgit
 ```
 
 Or tap first:
